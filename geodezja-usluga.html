@@ -5,22 +5,42 @@
   <link rel="canonical" id="dynamicCanonical" href="https://geocert.pl/geodezja-usluga.html">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Szczegóły usług geodezyjnych MSGR.">
+  <meta name="description" content="Usługi geodezyjne MSGR w Kielcach i powiecie kieleckim — zakres prac, przygotowanie i wycena.">
+  <meta name="robots" content="noindex,follow">
   <title>Usługi geodezyjne — MSGR</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="swiadectwa.css">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="MSGR">
+  <meta property="og:url" id="dynamicOgUrl" content="https://geocert.pl/geodezja-usluga.html">
   <meta property="og:title" content="Usługi geodezyjne — MSGR">
   <meta property="og:description" content="Szczegóły usług geodezyjnych MSGR.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://geocert.pl/og-msgr.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MSGR — usługi geodezyjne w Kielcach">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Usługi geodezyjne — MSGR">
   <meta name="twitter:description" content="Szczegóły usług geodezyjnych MSGR.">
+  <meta name="twitter:image" content="https://geocert.pl/og-msgr.png">
+  <meta name="twitter:image:alt" content="MSGR — usługi geodezyjne w Kielcach">
+  <script type="application/ld+json" id="dynamicServiceSchema">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Usługi geodezyjne w Kielcach",
+    "serviceType": "Geodezja i kartografia",
+    "description": "Usługi geodezyjne MSGR w Kielcach i powiecie kieleckim.",
+    "provider": {"@type": "ProfessionalService", "name": "MSGR Sp. z o.o.", "telephone": "+48798367400", "email": "geotechnix@op.pl"},
+    "areaServed": {"@type": "AdministrativeArea", "name": "Kielce i powiat kielecki"},
+    "url": "https://geocert.pl/geodezja-usluga.html"
+  }
+  </script>
 </head>
 <body>
 <div class="frame">
-  <div class="bar"><a href="index.html">MSGR</a><nav class="bar-nav" aria-label="Menu główne"><a href="geodezja.html" aria-current="page">Geodezja</a><a href="swiadectwa.html">Świadectwa</a><a href="promocje.html">Promocje</a><a href="msgrit.html">Strony WWW</a><a href="blog.html">Blog</a><a href="kontakt.html">Kontakt</a></nav><span>Usługi / Geodezja / Szczegóły</span></div>
+  <div class="bar"><a href="index.html">MSGR</a><nav class="bar-nav" aria-label="Menu główne"><a href="geodezja.html" aria-current="page">Geodezja</a><a href="swiadectwa.html">Świadectwa</a><a href="msgrit.html">Strony WWW</a><a href="blog.html">Blog</a><a href="kontakt.html">Kontakt</a></nav><span>Usługi / Geodezja / Szczegóły</span></div>
   <main class="detail-main">
     <nav class="detail-crumb" aria-label="Nawigacja okruszkowa">
       <a href="geodezja.html">← Geodezja</a>
@@ -213,8 +233,19 @@
   };
 
   const serviceKey = new URLSearchParams(window.location.search).get("service");
-  document.getElementById("dynamicCanonical").href =
-      "https://geocert.pl/geodezja-usluga.html" + window.location.search;
+  const staticServiceUrls = {
+    "mapa-projektowa": "geodezja/mapa-projektowa.html",
+    "inwentaryzacja-powykonawcza": "geodezja/inwentaryzacja-powykonawcza.html",
+    "tyczenie-budynkow": "geodezja/tyczenie-budynkow.html",
+    "mapa-podzialu": "geodezja/mapa-podzialu.html",
+    "wznowienie-znakow-granicznych": "geodezja/wznowienie-znakow-granicznych.html",
+    "wyznaczenie-punktow-granicznych": "geodezja/wyznaczenie-punktow-granicznych.html",
+    "ustalenie-granic-dzialek": "geodezja/ustalenie-granic-dzialek.html",
+    "mapa-prawna": "geodezja/mapa-prawna.html"
+  };
+  if (serviceKey && staticServiceUrls[serviceKey]) {
+    window.location.replace(staticServiceUrls[serviceKey]);
+  }
   const service = services[serviceKey];
   if (!service) {
     window.location.replace("geodezja.html");
@@ -222,10 +253,18 @@
     document.getElementById("service-contact-link").href = `kontakt.html?service=${encodeURIComponent(serviceKey)}`;
     document.title = `${service.title} ${service.titleAccent} | Geodezja — MSGR`;
     document.querySelector('meta[name="description"]').content = service.summary;
+    const serviceUrl = `https://geocert.pl/geodezja-usluga.html?service=${encodeURIComponent(serviceKey)}`;
+    document.getElementById("dynamicCanonical").href = serviceUrl;
+    document.getElementById("dynamicOgUrl").content = serviceUrl;
     document.querySelector('meta[property="og:title"]').content = document.title;
     document.querySelector('meta[property="og:description"]').content = service.summary;
     document.querySelector('meta[name="twitter:title"]').content = document.title;
     document.querySelector('meta[name="twitter:description"]').content = service.summary;
+    const serviceSchema = JSON.parse(document.getElementById("dynamicServiceSchema").textContent);
+    serviceSchema.name = `${service.title} ${service.titleAccent}`;
+    serviceSchema.description = service.summary;
+    serviceSchema.url = serviceUrl;
+    document.getElementById("dynamicServiceSchema").textContent = JSON.stringify(serviceSchema);
     document.getElementById("service-number").textContent = `${service.number} / ${service.title} ${service.titleAccent}`;
     document.getElementById("service-category").textContent = service.category;
     document.getElementById("service-title").textContent = service.title;

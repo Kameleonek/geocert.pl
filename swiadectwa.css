@@ -38,7 +38,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .body{padding:0 22px 26px;position:relative;flex:1;display:flex;flex-direction:column}
 .badge{position:relative;top:-20px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 65%,#000));box-shadow:0 0 0 3px var(--paper),0 6px 14px -6px var(--c)}
 .card:hover .badge{box-shadow:0 0 0 3px #fff,0 6px 14px -6px var(--c)}
-h3{margin-top:-8px;font-size:23px;line-height:1.15;letter-spacing:-.025em}
+h3{margin-top:16px;font-size:23px;line-height:1.15;letter-spacing:-.025em}
 h3 span{color:var(--c)}
 .desc{margin:10px 0 16px;font-size:13.5px;color:var(--muted)}
 .other-building-field{display:grid;gap:7px;margin:2px 0 18px;font-size:12px;font-weight:650}

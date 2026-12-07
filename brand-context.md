@@ -5,7 +5,7 @@
 Kompleksowa firma geodezyjna oraz dostawca świadectw energetycznych i nowoczesnych stron WWW w Kielcach i okolicach.
 
 **What it actually does (mechanizm):**
-Realizuje pomiary geodezyjne, opracowuje dokumentację techniczną, wystawia świadectwa energetyczne oraz projektuje i wdraża responsywne witryny internetowe.
+Realizuje pomiary geodezyjne, opracowuje dokumentację techniczną, wystawia Świadectwa charakterystyki energetycznej oraz projektuje i wdraża responsywne witryny internetowe.
 
 **What it does NOT do:**
 Nie świadczy usług doradczych w zakresie prawa budowlanego ani nie prowadzi prac remontowych.
@@ -60,7 +60,7 @@ Nadmiernie techniczny, agresywny, obietnicowy bez pokrycia.
 
 ## Constraints
 **Regulatory or legal limits:**
-Wymóg stosowania aktualnych norm PN‑BZ‑001 (geodezja) i PN‑EN 15243 (świadectwa energetyczne).
+Wymóg stosowania aktualnych norm PN‑BZ‑001 (geodezja) i PN‑EN 15243 (Świadectwa charakterystyki energetycznej).
 
 **Anything off‑limits:**
 Nie wolno podawać danych osobowych klientów w publicznych materiałach.
