@@ -234,14 +234,14 @@
 
   const serviceKey = new URLSearchParams(window.location.search).get("service");
   const staticServiceUrls = {
-    "mapa-projektowa": "geodezja/mapa-projektowa.html",
-    "inwentaryzacja-powykonawcza": "geodezja/inwentaryzacja-powykonawcza.html",
-    "tyczenie-budynkow": "geodezja/tyczenie-budynkow.html",
-    "mapa-podzialu": "geodezja/mapa-podzialu.html",
-    "wznowienie-znakow-granicznych": "geodezja/wznowienie-znakow-granicznych.html",
-    "wyznaczenie-punktow-granicznych": "geodezja/wyznaczenie-punktow-granicznych.html",
-    "ustalenie-granic-dzialek": "geodezja/ustalenie-granic-dzialek.html",
-    "mapa-prawna": "geodezja/mapa-prawna.html"
+    "mapa-projektowa": "mapa-projektowa.html",
+    "inwentaryzacja-powykonawcza": "inwentaryzacja-powykonawcza.html",
+    "tyczenie-budynkow": "tyczenie-budynkow.html",
+    "mapa-podzialu": "mapa-podzialu.html",
+    "wznowienie-znakow-granicznych": "wznowienie-znakow-granicznych.html",
+    "wyznaczenie-punktow-granicznych": "wyznaczenie-punktow-granicznych.html",
+    "ustalenie-granic-dzialek": "ustalenie-granic-dzialek.html",
+    "mapa-prawna": "mapa-prawna.html"
   };
   if (serviceKey && staticServiceUrls[serviceKey]) {
     window.location.replace(staticServiceUrls[serviceKey]);
